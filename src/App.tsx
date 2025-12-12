@@ -205,6 +205,7 @@ const App: React.FC = () => {
             collections={collections} 
             onNavigate={setView}
             onDeleteCollection={deleteCollection}
+            onEditCollection={(id) => setView({ type: 'COLLECTION_FORM', collectionId: id })}
           />
         );
       
@@ -229,7 +230,7 @@ const App: React.FC = () => {
       
       case 'MANAGE_CARDS':
         const colToManage = collections.find(c => c.id === view.collectionId);
-        if (!colToManage) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} />;
+        if (!colToManage) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} onEditCollection={(id) => setView({ type: 'COLLECTION_FORM', collectionId: id })} />;
         return (
           <CardManager
             collection={colToManage}
@@ -244,7 +245,7 @@ const App: React.FC = () => {
 
       case 'STUDY':
         const colToStudy = collections.find(c => c.id === view.collectionId);
-        if (!colToStudy) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} />;
+        if (!colToStudy) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} onEditCollection={(id) => setView({ type: 'COLLECTION_FORM', collectionId: id })} />;
         return (
           <StudyMode
             collection={colToStudy}
@@ -255,7 +256,7 @@ const App: React.FC = () => {
 
       case 'PRACTICE_SETUP':
         const colToPracticeSetup = collections.find(c => c.id === view.collectionId);
-        if (!colToPracticeSetup) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} />;
+        if (!colToPracticeSetup) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} onEditCollection={(id) => setView({ type: 'COLLECTION_FORM', collectionId: id })} />;
         return (
           <PracticeSetup
             collection={colToPracticeSetup}
@@ -267,7 +268,7 @@ const App: React.FC = () => {
 
       case 'PRACTICE_SESSION':
         const colToPractice = collections.find(c => c.id === view.collectionId);
-        if (!colToPractice) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} />;
+        if (!colToPractice) return <Dashboard collections={collections} onNavigate={setView} onDeleteCollection={deleteCollection} onEditCollection={(id) => setView({ type: 'COLLECTION_FORM', collectionId: id })} />;
         return (
           <PracticeSession
             collection={colToPractice}

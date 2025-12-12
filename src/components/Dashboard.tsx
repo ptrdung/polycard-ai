@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Layers, Play, Dumbbell, List, Settings, Trash2, HelpCircle, X, BookOpen } from 'lucide-react';
+import { Plus, Layers, Play, Dumbbell, List, Settings, Trash2, HelpCircle, X, BookOpen, Pencil } from 'lucide-react';
 import { Collection, ViewState } from '../types';
 import { COLORS } from '../constants';
 
@@ -7,9 +7,10 @@ interface DashboardProps {
   collections: Collection[];
   onNavigate: (view: ViewState) => void;
   onDeleteCollection: (id: string) => void;
+  onEditCollection: (id: string) => void;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ collections, onNavigate, onDeleteCollection }) => {
+const Dashboard: React.FC<DashboardProps> = ({ collections, onNavigate, onDeleteCollection, onEditCollection }) => {
   const [showGuide, setShowGuide] = useState(false);
 
   return (
@@ -74,15 +75,17 @@ const Dashboard: React.FC<DashboardProps> = ({ collections, onNavigate, onDelete
               >
                 <div className="flex justify-between items-start mb-4">
                     <div className={`w-12 h-12 rounded-xl ${colorObj.value} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                    <Layers size={24} />
+                      <Layers size={24} />
                     </div>
-                    {/* Menu button placeholder if needed */}
                 </div>
                 
-                <h3 className="text-xl font-bold text-slate-900 mb-2 leading-tight">{col.title}</h3>
-                <p className="text-sm text-slate-500 line-clamp-2 mb-4 flex-1">
-                  {col.description || 'No description provided.'}
-                </p>
+                {/* Title & Desc */}
+                <div className="pr-16 mb-4">
+                    <h3 className="text-xl font-bold text-slate-900 mb-2 leading-tight truncate">{col.title}</h3>
+                    <p className="text-sm text-slate-500 line-clamp-2 min-h-[2.5em]">
+                    {col.description || 'No description provided.'}
+                    </p>
+                </div>
                 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {col.sideLabels.slice(0, 3).map((label, i) => (
@@ -113,25 +116,38 @@ const Dashboard: React.FC<DashboardProps> = ({ collections, onNavigate, onDelete
                         type="button"
                         onClick={() => onNavigate({ type: 'MANAGE_CARDS', collectionId: col.id })}
                         className="flex items-center justify-center py-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition active:scale-95"
-                        title="Manage Cards"
+                        title="Manage Cards Content"
                     >
                         <Settings size={18} />
                     </button>
                 </div>
                 
-                {/* Delete button absolutely positioned for safety */}
-                <button
-                    type="button"
-                    onClick={(e) => {
-                       e.stopPropagation();
-                       // Removed confirm() dialog to enable immediate deletion with Undo toast
-                       onDeleteCollection(col.id);
-                    }}
-                    className="absolute top-4 right-4 p-2 text-slate-300 hover:text-red-500 transition opacity-0 group-hover:opacity-100"
-                    title="Delete Collection"
-                >
-                    <Trash2 size={18} />
-                </button>
+                {/* Top Right Actions (Edit / Delete) */}
+                {/* Mobile Friendly: Always visible or clearly accessible, not hidden behind hover */}
+                <div className="absolute top-4 right-4 flex gap-1 bg-white/50 backdrop-blur-sm rounded-lg p-1">
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onEditCollection(col.id);
+                        }}
+                        className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
+                        title="Edit Collection Details"
+                    >
+                        <Pencil size={18} />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                           e.stopPropagation();
+                           onDeleteCollection(col.id);
+                        }}
+                        className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition"
+                        title="Delete Collection"
+                    >
+                        <Trash2 size={18} />
+                    </button>
+                </div>
               </div>
             );
           })}
@@ -207,7 +223,7 @@ const Dashboard: React.FC<DashboardProps> = ({ collections, onNavigate, onDelete
                   <div>
                     <h4 className="font-bold text-slate-800">Manage & Settings</h4>
                     <p className="text-sm text-slate-500 mt-1 leading-relaxed">
-                      Edit cards, use <strong>AI Generator</strong>, or change collection color/structure.
+                      Edit cards content or click the <strong>Pencil Icon</strong> to change collection name/color.
                     </p>
                   </div>
                 </div>
